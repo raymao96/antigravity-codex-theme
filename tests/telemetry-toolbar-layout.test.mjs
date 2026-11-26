@@ -403,7 +403,7 @@ function mountTelemetryBundle(dom, bootOverrides = {}) {
       version: 'test',
       modules: { theme: false, i18n: false, metrics: true, promptSuggestions: false, deadlockHealer: false, zoomShortcuts: false },
       themeMode: 'auto',
-      i18nLocale: 'zh-CN',
+      i18nLocale: 'zh-TW',
       telemetryLayout: 'compact',
       css: '',
       i18n: { exact: {}, prefix: [], substring: [] }
@@ -789,6 +789,6 @@ test('Split-screen conversations mount independent telemetry pills, watch both c
   const draftPill = draftPane.inputBox.querySelector('.ag-live-metrics-pill');
   assert.ok(draftPill, 'draft split pane should still mount its own status pill');
   assert.equal(draftPill.id, 'ag-live-metrics-pill-1');
-  assert.ok(draftPill.querySelector('.ag-live-metrics-text').innerHTML.includes('就绪'));
+  assert.ok(draftPill.querySelector('.ag-live-metrics-text').innerHTML.includes('就緒'));
   assert.equal(pillB.querySelector('.ag-live-metrics-text').getAttribute('data-ag-raw-html'), htmlB);
 });

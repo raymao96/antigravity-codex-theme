@@ -64,10 +64,11 @@ function createMockChild(bin, args) {
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 test('cleanPromptSuggestionText strips quotes, markers, and filters NONE or empty strings', () => {
-  assert.equal(cleanPromptSuggestionText('“帮我跑一下单元测试”'), '帮我跑一下单元测试');
-  assert.equal(cleanPromptSuggestionText('⟫ 提交这次改动吧\n多余第二行'), '提交这次改动吧');
+  assert.equal(cleanPromptSuggestionText('“幫我跑單元測試”'), '幫我跑單元測試');
+  assert.equal(cleanPromptSuggestionText('⟫ 提交這次改動吧\n多餘第二行'), '提交這次改動吧');
   assert.equal(cleanPromptSuggestionText('NONE'), '');
   assert.equal(cleanPromptSuggestionText('none'), '');
+  assert.equal(cleanPromptSuggestionText('無'), '');
   assert.equal(cleanPromptSuggestionText('无'), '');
   assert.equal(cleanPromptSuggestionText('a'), '');
   assert.equal(cleanPromptSuggestionText('```text\ncode\n```'), '');
@@ -128,11 +129,11 @@ test('worker rotation waits for old agy exit, ignores stale events, and never le
   const suggestPromise = engine.suggest({
     fingerprint: 'fp-rotate-1',
     lastUser: '修一下 bug',
-    lastAssistant: '已修好并测试通过'
+    lastAssistant: '已修好並測試透過'
   });
   assert.equal(workerA.written.length, 2);
-  workerA.emitStdout({ event: 'result', result: { response: '帮我提交并推送' } });
-  assert.equal(await suggestPromise, '帮我提交并推送');
+  workerA.emitStdout({ event: 'result', result: { response: '幫我提交併推送' } });
+  assert.equal(await suggestPromise, '幫我提交併推送');
 
   // Worker A was asked to stop via SIGTERM, but has NOT exited yet
   assert.deepEqual(workerA.signals, ['SIGTERM']);

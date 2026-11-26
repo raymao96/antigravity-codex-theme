@@ -304,13 +304,13 @@ test('formatQuotaCountdown and formatQuotaResetDetail format 4:43, 0:09, 4d, and
   assert.equal(h.formatQuotaCountdown(baseNow + 5 * 3600000, 1, baseNow), '—');
   assert.equal(h.formatQuotaCountdown(null, 0.5, baseNow), '—');
 
-  assert.equal(h.formatQuotaResetDetail(baseNow + (4 * 60 + 43) * 60000, 0.9, true, baseNow), '4 小时 43 分后');
+  assert.equal(h.formatQuotaResetDetail(baseNow + (4 * 60 + 43) * 60000, 0.9, true, baseNow), '4 小時 43 分後');
   assert.equal(h.formatQuotaResetDetail(baseNow + (4 * 60 + 43) * 60000, 0.9, false, baseNow), 'in 4h 43m');
   assert.equal(h.formatQuotaResetDetail(baseNow + 5 * 3600000, 1, true, baseNow), '—');
 
   // Next Monday 08:00 (4 days after Thursday 08:00)
   const monReset = baseNow + 4 * 24 * 3600000;
-  assert.equal(h.formatQuotaResetDetail(monReset, 0.51, true, baseNow), '周一 08:00');
+  assert.equal(h.formatQuotaResetDetail(monReset, 0.51, true, baseNow), '週一 08:00');
   assert.equal(h.formatQuotaResetDetail(monReset, 0.51, false, baseNow), 'Mon 08:00');
 });
 
@@ -351,10 +351,10 @@ test('classifyQuotaLevel, computeQuotaSegments, computeQuotaDotLevels, and norma
     '4 Neon'
   );
   const baseNow = new Date(2026, 10, 26, 8, 0, 0).getTime(); // Thu Nov 26 2026 08:00 local
-  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 283 * 60000, remainingFraction: 0.9 }, true, baseNow), '4:43 后重置');
-  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 4 * 86400000, remainingFraction: 0.5 }, true, baseNow), '周一 08:00 重置');
-  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 4 * 86400000, remainingFraction: 0.5 }, true, baseNow, true), '周一 08:00');
-  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 3600000, remainingFraction: 1 }, true, baseNow), '满额');
+  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 283 * 60000, remainingFraction: 0.9 }, true, baseNow), '4:43 後重設');
+  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 4 * 86400000, remainingFraction: 0.5 }, true, baseNow), '週一 08:00 重設');
+  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 4 * 86400000, remainingFraction: 0.5 }, true, baseNow, true), '週一 08:00');
+  assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 3600000, remainingFraction: 1 }, true, baseNow), '額度全滿');
   assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 283 * 60000, remainingFraction: 0.9 }, false, baseNow), 'resets 4:43');
   assert.equal(h.formatQuotaCountdownLabel({ resetMs: baseNow + 4 * 86400000, remainingFraction: 0.5 }, false, baseNow, true), 'Mon 08:00');
 
@@ -529,7 +529,7 @@ test('Assembled quota runtime mounts before settings-button, paints cache + refr
   assert.equal(quotaEl.nextElementSibling, settingsBtn, '#ag-quota must sit right before settings-button');
   assert.ok(quotaEl.innerHTML.includes('Gemini'), 'Secondary pool mini row should show Gemini when Claude is active');
   assert.ok(quotaEl.innerHTML.includes('>5h<') && quotaEl.innerHTML.includes('>7d<'), 'Windows must be labelled 5h / 7d');
-  assert.ok(quotaEl.innerHTML.includes('当前') && quotaEl.innerHTML.includes('Opus 5.5'), 'Active pool header shows badge and model');
+  assert.ok(quotaEl.innerHTML.includes('目前') && quotaEl.innerHTML.includes('Opus 5.5'), 'Active pool header shows badge and model');
   assert.ok(quotaEl.innerHTML.includes('90<small>%</small>'), 'Active pool shows exact percentage');
   assert.equal(quotaEl.getAttribute('data-ostyle'), 'lines');
   const foot = metricsTt.querySelector('.ag-quota-tt');

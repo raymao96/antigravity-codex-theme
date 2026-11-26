@@ -228,14 +228,14 @@ export function parseAgyModelsOutput(rawOutput, { includeOrchestrator = false } 
 }
 
 export const PROMPT_SUGGEST_SYSTEM_INSTRUCTION = [
-  '你是一个聊天输入框的「下一句提示词预测器」（类似 Claude Code 的 Prompt Suggestions）。',
-  '我会给你一段刚结束的对话片段（用户的上一条消息 + 助手的最新回复）。',
-  '请站在「用户」的视角，预测用户下一步最可能、最自然想发出的那一句简短指令或追问。',
-  '严格遵守以下规则：',
-  '1. 只输出预测的那一句话本身，不要任何前缀、引号、解释、编号、Markdown 标记或换行。',
-  '2. 保持与用户语言一致，控制在 4~28 个字以内，具体且可直接执行。',
-  '3. 如果助手的回复已经是一个完整句号、或上下文没有明显高把握的下一步动作，直接输出 NONE（不要硬编废话）。',
-  '4. 绝对不要调用任何工具，直接输出文本。'
+  '你是一個聊天輸入欄的「下一句提示詞預測器」（類似 Claude Code 的 Prompt Suggestions）。',
+  '我會給你一段剛結束的對話片段（使用者的上一則訊息 + 助手的最新回覆）。',
+  '請站在「使用者」的視角，預測使用者下一步最可能、最自然想發出的那一句簡短指令或追問。',
+  '嚴格遵守以下規則：',
+  '1. 只輸出預測的那一句話本身，不要任何字首、引號、解釋、編號、Markdown 標記或換行。',
+  '2. 保持與使用者語言一致，控制在 4~28 個字以內，具體且可直接執行。',
+  '3. 如果助手的回覆已經是一個完整句號、或無法從對話判斷使用者接下來會怎麼做，直接輸出 NONE（不要硬編廢話）。',
+  '4. 絕對不要呼叫任何工具，直接輸出文字。'
 ].join('\n');
 
 export function cleanPromptSuggestionText(raw) {
@@ -250,7 +250,7 @@ export function cleanPromptSuggestionText(raw) {
     .replace(/^["'“”‘’`⟫>:\-\s]+/, '')
     .replace(/["'“”‘’`]+$/, '')
     .trim();
-  if (!text || /^none$/i.test(text) || /^无$/i.test(text) || text.length < 2 || text.length > 60) {
+  if (!text || /^none$/i.test(text) || /^[無无]$/.test(text) || text.length < 2 || text.length > 60) {
     return '';
   }
   return text;
@@ -489,7 +489,7 @@ export function createPromptSuggestionEngine({
   function sendWarmup() {
     if (pending || warmed || !proc) return;
     const owner = proc;
-    const warmupPrompt = `${PROMPT_SUGGEST_SYSTEM_INSTRUCTION}\n\n收到以上规则请只回复：OK`;
+    const warmupPrompt = `${PROMPT_SUGGEST_SYSTEM_INSTRUCTION}\n\n收到以上規則請只回覆：OK`;
     const timer = setTimeout(() => {
       if (proc !== owner) return;
       if (pending && pending.isWarmup && pending.owner === owner) {
@@ -720,8 +720,8 @@ export function createPromptSuggestionEngine({
       return cache.get(fingerprint);
     }
     const promptText = [
-      '根据以下刚结束的对话片段，输出用户下一步最可能发的简短指令（4~28字，无解释无引号，若无高把握输出 NONE）：',
-      lastUser ? `用户：${lastUser}` : '',
+      '根據以下剛結束的對話片段，輸出使用者下一步最可能發的簡短指令（4~28字，無解釋無引號，若無高把握輸出 NONE）：',
+      lastUser ? `使用者：${lastUser}` : '',
       `助手：${lastAssistant}`
     ]
       .filter(Boolean)

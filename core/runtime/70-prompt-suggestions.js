@@ -42,7 +42,7 @@
       function isGenerating() {
         return Boolean(
           document.querySelector(
-            '[data-testid="input-cancel-button"], [data-tooltip-id="input-send-button-cancel-tooltip"], [aria-label^="Cancel ("], [aria-label^="取消生成"]'
+            '[data-testid="input-cancel-button"], [data-tooltip-id="input-send-button-cancel-tooltip"], [aria-label^="Cancel ("], [aria-label^="停止回覆"], [aria-label^="取消產生"], [aria-label^="取消生成"]'
           )
         );
       }
@@ -237,7 +237,7 @@
             const kbd = document.createElement('kbd');
             kbd.className = 'ag-prompt-ghost-kbd';
             kbd.textContent = 'Tab';
-            kbd.title = '按 Tab 或 → 填入预测输入';
+            kbd.title = '按 Tab 或 → 採用建議文字';
             kbd.addEventListener('mousedown', (ev) => {
               ev.preventDefault();
               ev.stopPropagation();

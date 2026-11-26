@@ -264,22 +264,22 @@ test('60-i18n-engine translates dynamic quota-exhausted banners while preserving
 
   assert.equal(
     textNodes[0].nodeValue,
-    '当前方案的基础配额将于 11/23/2026, 3:00:00 PM 刷新。如需立即继续使用该模型，请开启 AI 点数超额抵扣。'
+    '目前方案的基本額度會在 11/23/2026, 3:00:00 PM 更新。若要立即繼續使用該模型，請啟用「額度用完後使用 AI 點數」。'
   );
   assert.equal(
     textNodes[1].nodeValue,
-    '发送消息需要至少 50 AI 点数。如需立即继续使用 Gemini 4 Neon，请购买更多 AI 点数。当前方案的基础配额将于 23.11.2026, 15:00:00 刷新。'
+    '傳送訊息需要至少 50 AI 點數。若要立即繼續使用 Gemini 4 Neon，請購買更多 AI 點數。目前方案的基本額度會在 23.11.2026, 15:00:00 更新。'
   );
   assert.equal(
     textNodes[2].nodeValue,
-    'Gemini 4 Neon 的配额将于 11/23/2026, 3:00:00 PM 重置。请切换至其他可用模型继续。'
+    'Gemini 4 Neon 的額度將在 11/23/2026, 3:00:00 PM 重設，請先切換至其他可用的模型。'
   );
   assert.equal(
     textNodes[3].nodeValue,
-    '该模型的配额已用尽。请切换至其他可用模型继续。'
+    '該模型的額度已用完，請切換至其他可用的模型。'
   );
-  assert.equal(textNodes[4].nodeValue, '请求过于频繁，请稍后再试！');
-  assert.equal(textNodes[5].nodeValue, '查看套餐');
+  assert.equal(textNodes[4].nodeValue, '請求太頻繁，請稍後再試。');
+  assert.equal(textNodes[5].nodeValue, '查看方案');
 });
 
 test('60-i18n-engine handles Antigravity 2.35.1 sentence-case labels, Thinking for Ns, Your plan, and running-state aria labels', () => {
@@ -336,7 +336,9 @@ test('60-i18n-engine handles Antigravity 2.35.1 sentence-case labels, Thinking f
     mkEl({ 'aria-label': 'Model, current: Gemini 4 Neon Extra High, Model cannot be changed while the agent is running' }),
     mkEl({ 'aria-label': 'Permission mode: Turbo (Permissions cannot be changed while the agent is running)' }),
     mkEl({ placeholder: 'Search shortcuts...' }),
-    mkEl({ 'aria-label': 'Where the agent runs, current: This computer' })
+    mkEl({ 'aria-label': 'Where the agent runs, current: This computer' }),
+    mkEl({ 'aria-label': 'Cancel (⌘D)' }),
+    mkEl({ 'aria-label': 'Browser actions' })
   ];
   const allWalkNodes = [...attrEls, ...textNodes];
 
@@ -423,31 +425,33 @@ test('60-i18n-engine handles Antigravity 2.35.1 sentence-case labels, Thinking f
   vm.createContext(sandbox);
   vm.runInContext(`const __AG_BOOT_PAYLOAD__ = globalThis.__AG_BOOT_PAYLOAD__;\n${code}`, sandbox);
 
-  assert.equal(textNodes[0].nodeValue, '防止电脑休眠');
-  assert.equal(textNodes[1].nodeValue, '保持在系统菜单栏');
-  assert.equal(textNodes[2].nodeValue, '启用智能体系统通知');
-  assert.equal(textNodes[3].nodeValue, '启用 AI 点数超额抵扣');
-  assert.equal(textNodes[4].nodeValue, '默认打开链接方式');
-  assert.equal(textNodes[5].nodeValue, '删除所有远程智能体数据');
-  assert.equal(textNodes[6].nodeValue, '本机');
+  assert.equal(textNodes[0].nodeValue, '防止電腦休眠');
+  assert.equal(textNodes[1].nodeValue, '保留在系統選單列');
+  assert.equal(textNodes[2].nodeValue, '啟用 Agent 系統通知');
+  assert.equal(textNodes[3].nodeValue, '啟用額度用完後使用 AI 點數');
+  assert.equal(textNodes[4].nodeValue, '預設開啟連結的方式');
+  assert.equal(textNodes[5].nodeValue, '刪除所有遠端 Agent 資料');
+  assert.equal(textNodes[6].nodeValue, '本機');
   assert.equal(textNodes[7].nodeValue, '正在思考 3s');
-  assert.equal(textNodes[8].nodeValue, '当前套餐：Google AI Ultra');
-  assert.equal(textNodes[9].nodeValue, '输入框');
-  assert.equal(textNodes[10].nodeValue, '选择在聊天输入框中发送消息的快捷键。');
+  assert.equal(textNodes[8].nodeValue, '目前方案：Google AI Ultra');
+  assert.equal(textNodes[9].nodeValue, '輸入欄');
+  assert.equal(textNodes[10].nodeValue, '選擇在聊天輸入欄中傳送訊息的鍵盤快捷鍵。');
   assert.equal(textNodes[11].nodeValue, '引用');
   assert.equal(textNodes[12].nodeValue, 'Low');
   assert.equal(textNodes[13].nodeValue, 'Extra High');
 
   assert.equal(
     attrEls[0].getAttribute('aria-label'),
-    '模型，当前：Gemini 4 Neon Extra High（智能体运行期间无法切换模型）'
+    '模型，目前：Gemini 4 Neon Extra High（Agent 執行期間無法切換模型）'
   );
   assert.equal(
     attrEls[1].getAttribute('aria-label'),
-    '权限模式：全自动放行 (Turbo)（智能体运行期间无法更改权限）'
+    '權限模式：全自動放行 (Turbo)（Agent 執行期間無法更改權限）'
   );
-  assert.equal(attrEls[2].getAttribute('placeholder'), '搜索快捷键...');
-  assert.equal(attrEls[3].getAttribute('aria-label'), '智能体运行位置，当前：本机');
+  assert.equal(attrEls[2].getAttribute('placeholder'), '搜尋快捷鍵...');
+  assert.equal(attrEls[3].getAttribute('aria-label'), 'Agent 執行位置，目前：本機');
+  assert.equal(attrEls[4].getAttribute('aria-label'), '停止回覆 (⌘D)');
+  assert.equal(attrEls[5].getAttribute('aria-label'), '瀏覽器選單');
 
   // Verify Electron native right-click context menu (ogb/showContextMenu) translation & safe scoping
   const desc = vm.runInContext('Object.getOwnPropertyDescriptor(Array.prototype, "map")', sandbox);
@@ -516,31 +520,31 @@ test('60-i18n-engine handles Antigravity 2.35.1 sentence-case labels, Thinking f
     sandbox
   );
 
-  assert.equal(nativeMenuResult[0].label, '重命名');
-  assert.equal(nativeMenuResult[1].label, '置顶');
+  assert.equal(nativeMenuResult[0].label, '重新命名');
+  assert.equal(nativeMenuResult[1].label, '釘選');
   assert.equal(nativeMenuResult[1].accelerator, 'Alt+Shift+P');
-  assert.equal(nativeMenuResult[2].label, '标为未读');
-  assert.equal(nativeMenuResult[4].label, '复制');
-  assert.equal(nativeMenuResult[4].submenu[0].label, '对话名称');
-  assert.equal(nativeMenuResult[4].submenu[1].label, '工作区名称');
-  assert.equal(nativeMenuResult[5].label, '分屏');
-  assert.equal(nativeMenuResult[5].submenu[0].label, '向右分屏');
-  assert.equal(nativeMenuResult[5].submenu[1].label, '向下分屏');
-  assert.equal(nativeMenuResult[6].label, '移至项目');
+  assert.equal(nativeMenuResult[2].label, '標為未讀');
+  assert.equal(nativeMenuResult[4].label, '複製');
+  assert.equal(nativeMenuResult[4].submenu[0].label, '對話名稱');
+  assert.equal(nativeMenuResult[4].submenu[1].label, '工作區名稱');
+  assert.equal(nativeMenuResult[5].label, '分割畫面');
+  assert.equal(nativeMenuResult[5].submenu[0].label, '向右分割畫面');
+  assert.equal(nativeMenuResult[5].submenu[1].label, '向下分割畫面');
+  assert.equal(nativeMenuResult[6].label, '移至專案');
   assert.equal(nativeMenuResult[6].submenu[0].label, 'Code', 'User project names must never be translated');
   assert.equal(nativeMenuResult[6].submenu[1].label, 'Active', 'User workspace names must never be translated');
-  assert.equal(nativeMenuResult[6].submenu[2].label, '新建项目...');
-  assert.equal(nativeMenuResult[6].submenu[3].label, '从项目移除');
-  assert.equal(nativeMenuResult[8].label, '归档');
-  assert.equal(nativeMenuResult[9].label, '删除');
-  assert.equal(nativeMenuResult[10].label, '右侧边栏（默认）');
+  assert.equal(nativeMenuResult[6].submenu[2].label, '新增專案...');
+  assert.equal(nativeMenuResult[6].submenu[3].label, '從專案移除');
+  assert.equal(nativeMenuResult[8].label, '封存');
+  assert.equal(nativeMenuResult[9].label, '刪除');
+  assert.equal(nativeMenuResult[10].label, '右側邊欄（預設）');
 
   // Verify branch/project pills, project headers, and project breadcrumbs preserve single-word names while translating built-ins
   assert.equal(textNodes[14].nodeValue, 'Active', 'Single-word Git branch name must not be mistranslated');
   assert.equal(textNodes[15].nodeValue, 'Commit', 'Single-word project name must not be mistranslated');
-  assert.equal(textNodes[16].nodeValue, '选择分支', 'Multi-word branch placeholder should still translate');
+  assert.equal(textNodes[16].nodeValue, '選擇分支', 'Multi-word branch placeholder should still translate');
   assert.equal(textNodes[17].nodeValue, 'Ready', 'Single-word sidebar project-header name must not be mistranslated');
-  assert.equal(textNodes[18].nodeValue, '独立会话', 'Built-in Standalone project-header must still translate');
+  assert.equal(textNodes[18].nodeValue, '獨立對話', 'Built-in Standalone project-header must still translate');
   assert.equal(textNodes[19].nodeValue, 'Share', 'Single-word project breadcrumb must not be mistranslated');
 
   // Verify patchedArrayMap fast-exits on class instances, frozen entries & custom Symbol.species non-Array results

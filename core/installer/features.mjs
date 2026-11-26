@@ -27,7 +27,7 @@ export const BASE_SPARSE_PATHS = Object.freeze([
 export const FEATURE_GROUPS = Object.freeze({
   theme: {
     id: 'theme',
-    label: 'Codex 风格昼夜主题 (codex-pure-white / codex-dark)',
+    label: 'Codex 風格淺色與深色主題 (codex-pure-white / codex-dark)',
     configKeys: ['theme'],
     sparsePaths: [
       '/core/styles/00-base.css',
@@ -45,7 +45,7 @@ export const FEATURE_GROUPS = Object.freeze({
   },
   i18n: {
     id: 'i18n',
-    label: '中文界面本地化 (900+ 词条)',
+    label: '台灣繁體中文介面（2,000 多筆翻譯）',
     configKeys: ['i18n'],
     sparsePaths: [
       '/core/i18n.json',
@@ -60,7 +60,7 @@ export const FEATURE_GROUPS = Object.freeze({
   },
   metrics: {
     id: 'metrics',
-    label: '实时会话状态指示、一/二级统计面板与每轮尾部统计',
+    label: '即時對話狀態指示、一/二級統計面板與每輪尾部統計',
     configKeys: ['metrics'],
     sparsePaths: [
       '/core/styles/30-telemetry.css',
@@ -92,7 +92,7 @@ export const FEATURE_GROUPS = Object.freeze({
   },
   fixes: {
     id: 'fixes',
-    label: '设置死锁修复与 Cmd/Ctrl + -/=/0 界面缩放快捷键',
+    label: '設定死鎖修復與 Cmd/Ctrl + -/=/0 介面縮放鍵盤快捷鍵',
     configKeys: ['deadlockHealer', 'zoomShortcuts'],
     sparsePaths: ['/core/runtime/10-guards.js'],
     coreRelPaths: ['runtime/10-guards.js'],
@@ -100,7 +100,7 @@ export const FEATURE_GROUPS = Object.freeze({
   },
   suggest: {
     id: 'suggest',
-    label: '输入框下一句预测（Ghost Text + Tab 补全，默认关闭）',
+    label: '輸入欄下一句預測（Ghost Text + Tab 補齊，預設關閉）',
     defaultEnabled: false,
     configKeys: ['promptSuggestions'],
     sparsePaths: [

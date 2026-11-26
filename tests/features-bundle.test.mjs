@@ -199,7 +199,7 @@ test('Assembled partial runtime bundles execute without ReferenceError when opti
       cssText: sc.modules.theme ? 'body { color: #000; }' : '',
       customCss: '',
       themeVars: {},
-      i18nDict: sc.modules.i18n ? { Settings: '设置' } : {},
+      i18nDict: sc.modules.i18n ? { Settings: '設定' } : {},
       modules: sc.modules,
       selectors: {},
       userConfig: { modules: sc.modules },

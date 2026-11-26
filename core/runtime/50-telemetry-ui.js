@@ -1,6 +1,6 @@
 /**
  * Part 50: Telemetry Pill, Hover Bento Tooltip, Per-Turn Badges & Live 4-State Probe Loop
- * Supports single, split-screen (multi-conversation), and Side Question (旁路提问) panes.
+ * Supports single, split-screen (multi-conversation), and Side Question (另開問題) panes.
  */
   // Remove any stale DOM nodes and observers from a prior bundle version so fresh listeners attach cleanly
   try {
@@ -897,12 +897,12 @@
       } else if (textEl && !hasInlineData && showPill) {
         const fallbackLabel =
           snap.visualState === 'error'
-            ? (snap.chipText || '连接异常')
+            ? (snap.chipText || '連線異常')
             : snap.visualState === 'slow'
-            ? (snap.chipText || '等待响应...')
+            ? (snap.chipText || '等待回應...')
             : snap.isExecuting
-            ? (snap.chipText || '生成中...')
-            : '就绪';
+            ? (snap.chipText || '產生中...')
+            : '就緒';
         const fallbackHtml =
           '<span class="ag-ctx-pending-dot ag-dot-idle"></span><span>' +
           escapeStatusHtml(fallbackLabel) +
@@ -1087,7 +1087,7 @@
         '">(' +
         escapeStatusHtml(String(t.ctxPct)) +
         '%)</span></span>';
-      rows.push('<div class="ag-tmt-row"><span class="ag-tmt-lbl">当前上下文</span><span class="ag-tmt-val">' + ctxVal + '</span></div>');
+      rows.push('<div class="ag-tmt-row"><span class="ag-tmt-lbl">目前上下文</span><span class="ag-tmt-val">' + ctxVal + '</span></div>');
     }
     if (t.outTok > 0) {
       const outVal =
@@ -1098,7 +1098,7 @@
         ' + 正文/工具 ' +
         escapeStatusHtml(t.respTok.toLocaleString('en-US')) +
         ')</span>';
-      rows.push('<div class="ag-tmt-row"><span class="ag-tmt-lbl">本轮输出</span><span class="ag-tmt-val">' + outVal + '</span></div>');
+      rows.push('<div class="ag-tmt-row"><span class="ag-tmt-lbl">這一輪的輸出</span><span class="ag-tmt-val">' + outVal + '</span></div>');
     }
     const promptSum = t.inTok + t.cacheWrite + t.cacheRead;
     if (promptSum > 0) {
@@ -1107,30 +1107,30 @@
         escapeStatusHtml(t.inTok.toLocaleString('en-US')) +
         '</span>' +
         (t.cacheWrite > 0
-          ? ' <span class="ag-tmt-nowrap">+ 写缓存 ' + escapeStatusHtml(t.cacheWrite.toLocaleString('en-US')) + '</span>'
+          ? ' <span class="ag-tmt-nowrap">+ 寫入快取 ' + escapeStatusHtml(t.cacheWrite.toLocaleString('en-US')) + '</span>'
           : '') +
-        ' <span class="ag-tmt-nowrap">+ 读缓存 ' +
+        ' <span class="ag-tmt-nowrap">+ 讀取快取 ' +
         escapeStatusHtml(t.cacheRead.toLocaleString('en-US')) +
         '</span> <span class="ag-tmt-nowrap ag-tmt-sub">(命中率 ' +
         escapeStatusHtml(t.cacheRate) +
         ')</span>';
-      rows.push('<div class="ag-tmt-row"><span class="ag-tmt-lbl">本轮累计输入</span><span class="ag-tmt-val">' + inVal + '</span></div>');
+      rows.push('<div class="ag-tmt-row"><span class="ag-tmt-lbl">本輪累計輸入</span><span class="ag-tmt-val">' + inVal + '</span></div>');
     }
     if (t.tps > 0 || t.totDur > 0) {
       const spdVal =
         (t.tps > 0
           ? '<span class="ag-tmt-nowrap">' +
             escapeStatusHtml(String(t.tps)) +
-            ' tok/s <span class="ag-tmt-sub">(端到端 ' +
+            ' tok/s <span class="ag-tmt-sub">(端對端 ' +
             escapeStatusHtml(String(t.e2eTps)) +
             ' tok/s)</span></span> · '
           : '') +
-        '<span class="ag-tmt-nowrap">流式 ' +
+        '<span class="ag-tmt-nowrap">串流 ' +
         escapeStatusHtml(String(t.streamDur)) +
-        's / 总计 ' +
+        's / 總計 ' +
         escapeStatusHtml(String(t.totDur)) +
         's</span>';
-      rows.push('<div class="ag-tmt-row"><span class="ag-tmt-lbl">速度与耗时</span><span class="ag-tmt-val">' + spdVal + '</span></div>');
+      rows.push('<div class="ag-tmt-row"><span class="ag-tmt-lbl">速度與耗時</span><span class="ag-tmt-val">' + spdVal + '</span></div>');
     }
 
     const hdrHtml = t.model
@@ -1510,7 +1510,7 @@
             textEl.removeAttribute('data-ag-raw-html');
             textEl.innerHTML =
               '<span class="ag-ctx-pending-dot ag-dot-idle"></span><span>' +
-              (pane.cid ? '读取中...' : '就绪') +
+              (pane.cid ? '讀取中...' : '就緒') +
               '</span>';
           }
         }

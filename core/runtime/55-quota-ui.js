@@ -40,11 +40,11 @@
 
   function formatPoolTitle(displayName, isZh) {
     const raw = String(displayName || '').trim();
-    if (!raw) return isZh ? '模型额度' : 'Model Quota';
+    if (!raw) return isZh ? '模型額度' : 'Model Quota';
     if (!isZh) return raw;
     if (/^gemini\s+models?$/i.test(raw)) return 'Gemini 模型';
-    if (/^claude\s+and\s+gpt\s+models?$/i.test(raw)) return 'Claude 与 GPT 模型';
-    return raw.replace(/\s+and\s+/gi, ' 与 ').replace(/\s+models?$/i, ' 模型');
+    if (/^claude\s+and\s+gpt\s+models?$/i.test(raw)) return 'Claude 與 GPT 模型';
+    return raw.replace(/\s+and\s+/gi, ' 與 ').replace(/\s+models?$/i, ' 模型');
   }
 
   function extractGroupModelNames(description) {
@@ -260,9 +260,9 @@
       const h = Math.floor(mins / 60);
       const m = mins % 60;
       if (isZh) {
-        if (h > 0 && m > 0) return h + ' 小时 ' + m + ' 分后';
-        if (h > 0) return h + ' 小时后';
-        return m + ' 分钟后';
+        if (h > 0 && m > 0) return h + ' 小時 ' + m + ' 分後';
+        if (h > 0) return h + ' 小時後';
+        return m + ' 分鐘後';
       }
       if (h > 0 && m > 0) return 'in ' + h + 'h ' + m + 'm';
       if (h > 0) return 'in ' + h + 'h';
@@ -272,7 +272,7 @@
     const hh = String(d.getHours()).padStart(2, '0');
     const mm = String(d.getMinutes()).padStart(2, '0');
     if (diffMs < 7 * 24 * 3600 * 1000) {
-      const zhDays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const zhDays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
       const enDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       const wd = (isZh ? zhDays : enDays)[d.getDay()];
       return wd + ' ' + hh + ':' + mm;
@@ -301,7 +301,7 @@
     if (!bucket) return '';
     const frac = Number(bucket.remainingFraction);
     if (Number.isFinite(frac) && frac >= 0.9999) {
-      return isZh ? '满额' : 'Full';
+      return isZh ? '額度全滿' : 'Full';
     }
     if (!Number.isFinite(bucket.resetMs) || bucket.resetMs <= 0) return '—';
     const diffMs = bucket.resetMs - nowMs;
@@ -312,12 +312,12 @@
       const h = Math.floor(mins / 60);
       const m = mins % 60;
       const hhmm = h + ':' + String(m).padStart(2, '0');
-      return isZh ? hhmm + ' 后重置' : 'resets ' + hhmm;
+      return isZh ? hhmm + ' 後重設' : 'resets ' + hhmm;
     }
     const detail = formatQuotaResetDetail(bucket.resetMs, bucket.remainingFraction, isZh, nowMs);
     if (detail === '—') return '—';
     if (compact) return detail;
-    return isZh ? detail + ' 重置' : 'resets ' + detail;
+    return isZh ? detail + ' 重設' : 'resets ' + detail;
   }
 
   function hasExpiredQuotaBucket(groups, nowMs = Date.now()) {
@@ -666,7 +666,7 @@
           escHtml(group.shortLabel) +
           '</span>' +
           '<span class="ag-quota-badge">' +
-          (isZh ? '当前' : 'Active') +
+          (isZh ? '目前' : 'Active') +
           '</span>' +
           (modelShort ? '<span class="ag-quota-hd-model">' + escHtml(modelShort) + '</span>' : '') +
           '</div>'
@@ -798,7 +798,7 @@
             .map((e) => {
               const lvl = classifyQuotaLevel(e.b.pct);
               const tFull = formatQuotaCountdownLabel(e.b, isZh, nowMs, true);
-              const tInline = isZh ? tFull.replace(/\s*后重置$/, ' 后') : tFull.replace(/^resets\s+/, '');
+              const tInline = isZh ? tFull.replace(/\s*後重設$/, ' 後') : tFull.replace(/^resets\s+/, '');
               return (
                 '<div class="ag-quota-o-tcol" data-level="' +
                 lvl +
@@ -938,7 +938,7 @@
           .join('');
         return (
           '<span class="ag-quota-badge">' +
-          (isZh ? '当前' : 'Active') +
+          (isZh ? '目前' : 'Active') +
           '</span><span class="ag-quota-tt-name">' +
           escHtml(active.shortLabel) +
           '</span>' +
@@ -1016,7 +1016,7 @@
         if (!el) return;
         el.setAttribute('data-style', currentStyle);
         el.setAttribute('data-ostyle', otherStyle);
-        el.setAttribute('title', isZh ? '点击立即刷新额度' : 'Click to refresh quota');
+        el.setAttribute('title', isZh ? '點擊立即更新額度' : 'Click to refresh quota');
         el.innerHTML = buildMainQuotaHtml(lastGroups, activeIdx, currentStyle, otherStyle, modelLabel, isZh, nowMs);
       }
 
